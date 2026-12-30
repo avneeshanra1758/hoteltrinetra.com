@@ -107,3 +107,6 @@ hotel/
 - Logo artwork is gold on black; the header and footer use a deep forest background so it displays correctly.
 - Favicons are generated under `assets/favicon/`.
 - Respect `prefers-reduced-motion` is built into the CSS animations.
+
+
+Live demo: https://hoteltrinetra.com/
