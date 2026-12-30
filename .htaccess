@@ -1,0 +1,33 @@
+# Hotel Trinetra — Apache helpers (XAMPP / shared hosting)
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Custom 404 relative to this folder (works on live root AND /hotel/ locally)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . 404.php [L]
+</IfModule>
+
+# Allow large media (hero / Instagram videos) on hosts that honor this
+<IfModule mod_php.c>
+    php_value upload_max_filesize 128M
+    php_value post_max_size 128M
+</IfModule>
+
+# Basic security headers (safe defaults)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Ensure correct MIME types for media
+<IfModule mod_mime.c>
+    AddType video/mp4 .mp4
+    AddType image/jpeg .jpg .jpeg
+    AddType image/png .png
+    AddType image/webp .webp
+</IfModule>
